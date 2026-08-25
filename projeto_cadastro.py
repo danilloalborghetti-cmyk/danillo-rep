@@ -21,7 +21,15 @@ while True:
         
                 
     elif lista_funcoes == 2:
-        print(lista_alunos)
+        if len(lista_alunos) == 0:
+            print('Não existem usuários cadastrados nessa lista ')
+        else:
+            for aluno in lista_alunos:
+                if len(lista_alunos) != 0:
+                    print(f'Nome: {aluno['nome']}'),
+                    print(f'Idade: {aluno['idade']}'),
+                    print(f'Nota: {aluno['nota']}')
+                               
     elif lista_funcoes == 3:
         buscar_aulno = input('digite o nome do aluno: ')
         print(lista_alunos.index(buscar_aulno))
