@@ -32,7 +32,17 @@ while True:
                                
     elif lista_funcoes == 3:
         buscar_aulno = input('digite o nome do aluno: ')
-        print(lista_alunos.index(buscar_aulno))
+        encontrado = False
+        for aluno in lista_alunos:
+            if aluno['nome'].lower() == buscar_aulno.lower():
+                encontrado = True
+                print(f'foram encontrados os dados do aluno:  {aluno['idade']} ')
+                print(f'{aluno['nota']}')
+                break
+        if encontrado ==False:
+             print('Aluno não encontrado')
+            
+        
     elif lista_funcoes == 4:
         remover_aluno = input('digite o nome do aluno: ')
         lista_alunos.remove(remover_aluno)
