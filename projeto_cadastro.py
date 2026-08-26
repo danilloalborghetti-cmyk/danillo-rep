@@ -8,16 +8,25 @@ while True:
         while True:
             nome = input('Digite o nome do aluno: ')
             idade = int(input('Digite a idade do aluno: '))
-            nota = float(input('digite a nota do aluno: '))
+    
+            while True:  
+                 nota = float(input('digite a nota do aluno: '))
+                
+
+                 if nota < 0 or nota > 10:
+                    
+                    print(f'Não foi possivel adicionar ')
+                    continue
+                 break
             aluno = {
-                    'nome': nome,
-                    'idade': idade,
-                    'nota': nota
-                    }
+                        'nome': nome,
+                        'idade': idade,
+                        'nota': nota
+                        }
             lista_alunos.append(aluno)
             continuar = input('Deseja continuar? [s/n]')
-            if continuar.lower() == 'n':
-                break
+            if continuar.lower() == 'n':     
+                  break
         
                 
     elif lista_funcoes == 2:
@@ -54,7 +63,7 @@ while True:
 
             if resp_remove.lower() == "sim":
              lista_alunos.remove(aluno)
-             print(f'usuário removido aqui esta como a lista ficou: \n {lista_alunos}')
+             print(f'usuário removido')
             else:
                 break
         if encontrou == False:
@@ -63,8 +72,8 @@ while True:
     elif lista_funcoes == 5:
         # sum soma das nota armazenada em n1
         # len = quantidade de notas adicionadas
-        qnotas = len(notas_aluno)
-        saluno = sum(notas_aluno)
+        qnotas = len(lista_alunos[nota])
+        saluno = sum(lista_alunos[nota])
         if qnotas == 0:
              print('Não ha notas a serem calculadas ')
              continue   
@@ -72,7 +81,7 @@ while True:
         if somar_sn.lower() == 's':
          media_geral =  saluno / qnotas  
          print(media_geral)
-        if lista_funcoes == 6:
-            while True:
-                print('Saindo do programa :)')
-            break
+    if lista_funcoes == 6:
+     while True:  
+        print('Saindo do programa :)')
+        break
