@@ -45,8 +45,21 @@ while True:
         
     elif lista_funcoes == 4:
         remover_aluno = input('digite o nome do aluno: ')
-        lista_alunos.remove(remover_aluno)
-        print(f'usuário removido aqui esta como a lista ficou: \n {lista_alunos}')
+        encontrou = False
+
+        for aluno in lista_alunos:
+          if aluno['nome'].lower() == remover_aluno.lower():  
+            encontrou = True
+            resp_remove = input(f'deseja remover {remover_aluno}? [sim/nao]')
+
+            if resp_remove.lower() == "sim":
+             lista_alunos.remove(aluno)
+             print(f'usuário removido aqui esta como a lista ficou: \n {lista_alunos}')
+            else:
+                break
+        if encontrou == False:
+         print(f'Aluno {remover_aluno} não foi localizado para remoção')
+
     elif lista_funcoes == 5:
         # sum soma das nota armazenada em n1
         # len = quantidade de notas adicionadas
