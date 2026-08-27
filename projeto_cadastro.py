@@ -1,6 +1,6 @@
 lista_alunos = []
 
-notas_aluno = []
+
 while True:
     lista_funcoes = int(input('Digite o que gostaria de executar: 1 - Adicionar aluno | 2 - Listar todos os alunos | 3- Buscar pelo nome | 4 - Remover Aluno | 5 - Mostrar media geral das notas | 6 - sair: '))         
     if lista_funcoes == 1:
@@ -23,6 +23,7 @@ while True:
                         'idade': idade,
                         'nota': nota
                         }
+            
             lista_alunos.append(aluno)
             continuar = input('Deseja continuar? [s/n]')
             if continuar.lower() == 'n':     
@@ -70,17 +71,26 @@ while True:
          print(f'Aluno {remover_aluno} não foi localizado para remoção')
 
     elif lista_funcoes == 5:
+        
         # sum soma das nota armazenada em n1
         # len = quantidade de notas adicionadas
-        qnotas = len(lista_alunos[nota])
-        saluno = sum(lista_alunos[nota])
-        if qnotas == 0:
-             print('Não ha notas a serem calculadas ')
-             continue   
-        somar_sn = input('Desejar realizar a media das notas? [s/n]')
-        if somar_sn.lower() == 's':
-         media_geral =  saluno / qnotas  
-         print(media_geral)
+        if not lista_alunos: 
+            print('Não ha notas a serem calculadas')
+            continue
+        notas_aluno=[]       
+        for aluno in lista_alunos:
+            notas_aluno.append(aluno['nota'])
+        
+
+        realizar_med = input('Deseja realizar o calculo das medias? [s/n]')
+        
+        if realizar_med.lower() == 's':
+         qaluno = len(lista_alunos)
+         soma_notas = sum(notas_aluno)           
+         media_geral =  soma_notas / qaluno  
+         print(f'A média geral das notas dos alunos é {media_geral}') 
+           
+        
     if lista_funcoes == 6:
      while True:  
         print('Saindo do programa :)')
